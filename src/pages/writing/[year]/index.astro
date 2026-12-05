@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PostCard from '../../../components/blog/PostCard.astro';
-import { getPublishedWriting, yearOf } from '../../../lib/content';
+import { getShortWriting, yearOf } from '../../../lib/content';
 export async function getStaticPaths(){
-  const writing = await getPublishedWriting();
+  const writing = await getShortWriting();
   return [...new Set(writing.map(yearOf))].map((year) => ({ params:{ year:String(year) }, props:{ writing:writing.filter((e)=>yearOf(e)===year) } }));
 }
 const { year } = Astro.params;

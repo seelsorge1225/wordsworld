@@ -2,5 +2,5 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
 ---
-<BaseLayout title="About · WORDSWORLD"><article class="page narrow"><p class="eyebrow">About</p><h1>{site.author.name}</h1><p class="lead">{site.author.bio}</p><h2>このサイトについて</h2><p>{site.name}は、{site.author.name}の小説を公開しているサイトです。小説は「Novel」、短編と読み切りは「Short」からお読みいただけます。</p><h2>作品の取り扱い</h2><p>掲載している作品の著作権は作者に帰属します。</p></article></BaseLayout>
+<BaseLayout title="About · WORDSWORLD"><article class="page narrow"><p class="eyebrow">About</p><h1>{site.author.name}</h1><p class="lead">{site.author.bio}</p><h2>このサイトについて</h2><p>{site.name}は、{site.author.name}の小説を公開しているサイトです。小説は「Novel」、掌編は「Short」からお読みいただけます。</p><h2>作品の取り扱い</h2><p>掲載している作品の著作権は作者に帰属します。</p></article></BaseLayout>
 <style>.page{padding:5rem 0}.page h1{font-size:clamp(3rem,8vw,6rem);line-height:.95;letter-spacing:-.07em;margin:.5rem 0 2rem}.page h2{margin-top:3rem;font-size:1.5rem}.page p{max-width:40rem}.lead{font-size:1.5rem;color:var(--muted)}</style>

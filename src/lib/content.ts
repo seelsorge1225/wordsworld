@@ -14,6 +14,11 @@ export async function getPublishedWriting(locale = site.locale) {
   });
 }
 
+// 短編・読み切り（小説の各話を除いたもの）
+export async function getShortWriting(locale = site.locale) {
+  return (await getPublishedWriting(locale)).filter((entry) => !entry.data.column);
+}
+
 export async function getPublishedCollection<T extends CollectionKey>(
   name: T,
   locale = site.locale,

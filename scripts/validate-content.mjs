@@ -44,7 +44,7 @@ function validateContent() {
       for (const required of ['title', 'description', 'locale']) {
         if (!entry.data[required]) errors.push(`${relative(entry)}: missing ${required}`);
       }
-      if (entry.data.locale && !['zh-cn', 'en'].includes(entry.data.locale)) errors.push(`${relative(entry)}: unsupported locale ${entry.data.locale}`);
+      if (entry.data.locale && !['ja', 'zh-cn', 'en'].includes(entry.data.locale)) errors.push(`${relative(entry)}: unsupported locale ${entry.data.locale}`);
       if (isDraft(entry)) continue;
       if (['writing', 'projects', 'research'].includes(collection) && !entry.data.publishedAt) errors.push(`${relative(entry)}: missing publishedAt`);
       if (collection === 'links' && !/^https?:\/\//.test(entry.data.url ?? '')) errors.push(`${relative(entry)}: url must use http(s)`);

@@ -8,7 +8,7 @@ const paths=[
   {title:'長い物語を読みたい',description:'小説を第一話から順番に読めます。',href:'/columns/'},
   {title:'好みのジャンルから選びたい',description:'タグから作品を探せます。',href:'/tags/'},
   {title:'作品を検索したい',description:'題名・あらすじ・本文・タグから探せます。',href:'/search/'},
-  {title:'短い物語を読みたい',description:'短編と読み切りの一覧です。',href:'/writing/'},
+  {title:'短い物語を読みたい',description:'掌編の一覧です。',href:'/writing/'},
 ];
 ---
 <BaseLayout title="はじめての方へ · WORDSWORLD"><header class="page-head container"><p class="eyebrow">Start here</p><h1>どこから読みますか。</h1><p>読み方に合わせて入口を選んでください。</p></header><section class="container paths">{paths.map((path,index)=><a href={sitePath(path.href)}><span>0{index+1}</span><div><h2>{path.title}</h2><p>{path.description}</p></div><b><Icon name="arrowRight" /></b></a>)}</section><p class="container muted">現在 {writing.length} 作品を公開しています。</p></BaseLayout>

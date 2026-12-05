@@ -2,10 +2,10 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PostCard from '../../../components/blog/PostCard.astro';
 import Pagination from '../../../components/blog/Pagination.astro';
-import { getPublishedWriting } from '../../../lib/content';
+import { getShortWriting } from '../../../lib/content';
 import { site } from '../../../data/site';
 export async function getStaticPaths() {
-  const writing = await getPublishedWriting();
+  const writing = await getShortWriting();
   const total = Math.max(1, Math.ceil(writing.length / site.writingPageSize));
   return Array.from({ length: Math.max(0, total - 1) }, (_, index) => {
     const page = index + 2;
@@ -17,9 +17,9 @@ export async function getStaticPaths() {
 }
 const { pageEntries, totalPages, currentPage } = Astro.props;
 ---
-<BaseLayout title={`Short · ${currentPage}ページ目 · WORDSWORLD`} description="短編と読み切りの一覧です。">
-  <header class="page-head container"><p class="eyebrow">Short</p><h1>短編・読み切り · {currentPage}ページ目</h1><p>新しいものから順に並んでいます。</p></header>
+<BaseLayout title={`Short · ${currentPage}ページ目 · WORDSWORLD`} description="掌編の一覧です。">
+  <header class="page-head container"><p class="eyebrow">Short</p><h1>掌編 · {currentPage}ページ目</h1></header>
   <section class="container list">{pageEntries.map((entry: any) => <PostCard entry={entry} />)}</section>
   <div class="container"><Pagination current={currentPage} total={totalPages} base="/writing" /></div>
 </BaseLayout>
-<style>.page-head{padding:5rem 0 2rem}.page-head h1{font-size:clamp(2.8rem,7vw,5.5rem);line-height:1.02;letter-spacing:-.06em;max-width:55rem;margin:.5rem 0}.page-head p{color:var(--muted)}</style>
+<style>.page-head{padding:5rem 0 2rem}.page-head h1{font-size:2.16rem;line-height:1.35;letter-spacing:.02em;margin:.5rem 0}.page-head p{color:var(--muted)}</style>

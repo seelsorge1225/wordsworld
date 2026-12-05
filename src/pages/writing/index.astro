@@ -2,19 +2,19 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/blog/PostCard.astro';
 import Pagination from '../../components/blog/Pagination.astro';
-import { getPublishedWriting, yearOf } from '../../lib/content';
+import { getShortWriting, yearOf } from '../../lib/content';
 import { site } from '../../data/site';
 import { sitePath } from '../../lib/urls';
-const writing = await getPublishedWriting();
+const writing = await getShortWriting();
 const years = [...new Set(writing.map(yearOf))].sort((a,b) => b-a);
 const totalPages = Math.max(1, Math.ceil(writing.length / site.writingPageSize));
 const currentPage = 1;
 const pageEntries = writing.slice(0, site.writingPageSize);
 ---
-<BaseLayout title="Short · WORDSWORLD" description="短編と読み切りの一覧です。">
-  <header class="page-head container"><p class="eyebrow">Short</p><h1>短編・読み切り</h1><p>全 {writing.length} 作品。新しいものから順に並んでいます。</p></header>
+<BaseLayout title="Short · WORDSWORLD" description="掌編の一覧です。">
+  <header class="page-head container"><p class="eyebrow">Short</p><h1>掌編</h1></header>
   <div class="container years"><span>年別</span>{years.map((year) => <a href={sitePath(`/writing/${year}/`)}>{year}</a>)}</div>
   <section class="container list">{pageEntries.map((entry) => <PostCard entry={entry} />)}</section>
   <div class="container"><Pagination current={currentPage} total={totalPages} base="/writing" /></div>
 </BaseLayout>
-<style>.page-head{padding:5rem 0 2rem}.page-head h1{font-size:clamp(2.8rem,7vw,5.5rem);line-height:1.02;letter-spacing:-.06em;max-width:55rem;margin:.5rem 0}.page-head p{color:var(--muted)}.years{display:flex;gap:.8rem;flex-wrap:wrap;padding:1rem 0 2rem}.years span{color:var(--muted)}</style>
+<style>.page-head{padding:5rem 0 2rem}.page-head h1{font-size:2.16rem;line-height:1.35;letter-spacing:.02em;margin:.5rem 0}.page-head p{color:var(--muted)}.years{display:flex;gap:.8rem;flex-wrap:wrap;padding:1rem 0 2rem}.years span{color:var(--muted)}</style>

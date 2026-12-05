@@ -1,30 +1,32 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/blog/PostCard.astro';
-import { getPublishedWriting, getPublishedCollection, columnPath } from '../lib/content';
+import { getPublishedWriting, getShortWriting, getPublishedCollection, columnPath } from '../lib/content';
 import { site } from '../data/site';
 import { sitePath } from '../lib/urls';
 import Icon from '../components/chrome/Icon.astro';
-const writing = await getPublishedWriting();
+const writing = await getShortWriting();
 const featured = writing.filter((entry) => entry.data.featured).slice(0, 4);
-const recent = writing.slice(0, 5);
+const recent = (await getPublishedWriting()).slice(0, 5);
+const shorts = writing.slice(0, 5);
 const columns = (await getPublishedCollection('columns')).sort((a, b) => a.data.order - b.data.order);
 ---
 <BaseLayout>
   <section class="hero container">
     <p class="eyebrow">Stories</p>
-    <h1>{site.name}</h1>
-    <p class="lede">{site.description}</p>
-    <p class="author">{site.author.name} · {site.author.bio}</p>
+    <h1>WORDS<br />WORLD</h1>
+  </section>
+  <section class="container">
+    <p class="eyebrow sub">新着</p><div class="list">{recent.map((entry) => <PostCard entry={entry} />)}</div>
   </section>
   <section class="container">
     <div class="section-heading"><h2><span>01 /</span> Novel</h2><a href={sitePath('/columns/')}>小説の一覧 <Icon name="arrowRight" size="sm" /></a></div>
-    <div class="list">{columns.map((column) => <article class="column"><h3><a href={columnPath(column)}>{column.data.title}</a></h3><p>{column.data.description}</p></article>)}</div>
+    <div class="novels">{columns.map((column) => <article class="column"><h3><a href={columnPath(column)}>{column.data.title}</a></h3><p>{column.data.description}</p></article>)}</div>
   </section>
   <section class="container">
     <div class="section-heading"><h2><span>02 /</span> Short</h2><a href={sitePath('/writing/')}>全 {writing.length} 作品 <Icon name="arrowRight" size="sm" /></a></div>
     {featured.length > 0 && <><p class="eyebrow sub">おすすめ</p><div class="list">{featured.map((entry) => <PostCard entry={entry} />)}</div></>}
-    <p class="eyebrow sub">新着</p><div class="list">{recent.map((entry) => <PostCard entry={entry} />)}</div>
+    <div class="list">{shorts.map((entry) => <PostCard entry={entry} />)}</div>
   </section>
 </BaseLayout>
 <style>
@@ -34,7 +36,7 @@ const columns = (await getPublishedCollection('columns')).sort((a, b) => a.data.
   .author { color:var(--muted); max-width:40rem; }
   .section-heading span { color:var(--accent); font-size:.8rem; font-family:ui-monospace,monospace; }
   .sub { margin-top:2rem; }
-  .column { border-bottom:1px solid var(--line); padding:1.3rem 0; }
+  .column { padding:1.3rem 0; }
   .column h3 { margin:.2rem 0; font-size:1.3rem; }
   .column p { color:var(--muted); margin:.2rem 0 0; }
   .split { display:grid; grid-template-columns:1fr 1fr; gap:4rem; }

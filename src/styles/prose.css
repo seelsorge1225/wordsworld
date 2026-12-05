@@ -7,3 +7,4 @@
 .prose pre { padding: 1rem; overflow-x: auto; border: 1px solid var(--line); background: var(--soft); }
 .prose code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88em; }
 .prose :not(pre) > code { padding: .1em .3em; background: var(--soft); }
+.prose p { white-space: pre-line; }
