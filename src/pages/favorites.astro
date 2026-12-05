@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="收藏 · Fourfold"><section class="favorites narrow"><p class="eyebrow">Favorites</p><h1>留住想再读的。</h1><p class="muted">收藏只保存在当前浏览器，不需要账号，也不会上传。</p><div id="favorites-list"></div><button id="clear" hidden>清空全部</button></section></BaseLayout>
+<BaseLayout title="お気に入り · WORDSWORLD"><section class="favorites narrow"><p class="eyebrow">Favorites</p><h1>また読みたい作品</h1><p class="muted">お気に入りはお使いのブラウザの中だけに保存されます。登録は不要で、どこにも送信されません。</p><div id="favorites-list"></div><button id="clear" hidden>すべて消去</button></section></BaseLayout>
 <script>
   const root=document.querySelector<HTMLElement>('#favorites-list');
   const clear=document.querySelector<HTMLButtonElement>('#clear');
@@ -14,7 +14,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       if(ids.length) {
         ids.forEach((id)=>{ const paragraph=document.createElement('p'); paragraph.className='saved'; const link=document.createElement('a'); link.href=id; link.textContent=id; paragraph.append(link); root.append(paragraph); });
       } else {
-        const empty=document.createElement('p'); empty.className='empty'; empty.textContent='还没有收藏。打开一篇文章，点击“收藏”即可。'; root.append(empty);
+        const empty=document.createElement('p'); empty.className='empty'; empty.textContent='まだお気に入りはありません。作品のページで「お気に入り」を押すと、ここに並びます。'; root.append(empty);
       }
     }
     clear?.toggleAttribute('hidden',!ids.length);

@@ -2,14 +2,14 @@
 import Icon from '../chrome/Icon.astro';
 const { id } = Astro.props;
 ---
-<button class="favorite" data-favorite={id} aria-pressed="false"><Icon name="heart" /><span data-favorite-label>收藏</span></button>
+<button class="favorite" data-favorite={id} aria-pressed="false"><Icon name="heart" /><span data-favorite-label>お気に入り</span></button>
 <script>
   const key = 'fourfold-favorites';
   const read = () => { try { const v = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
   document.querySelectorAll<HTMLButtonElement>('[data-favorite]').forEach((button) => {
     const id = button.getAttribute('data-favorite');
     const label = button.querySelector<HTMLElement>('[data-favorite-label]');
-    const update = () => { const active = read().includes(id); button.setAttribute('aria-pressed', String(active)); if (label) label.textContent = active ? '已收藏' : '收藏'; };
+    const update = () => { const active = read().includes(id); button.setAttribute('aria-pressed', String(active)); if (label) label.textContent = active ? 'お気に入り済み' : 'お気に入り'; };
     button.addEventListener('click', () => {
       try {
         const list = read();
@@ -17,7 +17,7 @@ const { id } = Astro.props;
         localStorage.setItem(key, JSON.stringify(next));
         update();
       } catch {
-        if (label) label.textContent = '收藏不可用';
+        if (label) label.textContent = 'お気に入りは使えません';
       }
     });
     update();

@@ -2,18 +2,18 @@
 import Icon from '../chrome/Icon.astro';
 const { url } = Astro.props;
 ---
-<button class="copy" data-copy-link={url}><Icon name="copy" /><span data-copy-label>复制链接</span></button>
+<button class="copy" data-copy-link={url}><Icon name="copy" /><span data-copy-label>リンクをコピー</span></button>
 <script>
   document.querySelectorAll<HTMLButtonElement>('[data-copy-link]').forEach((button) => button.addEventListener('click', async () => {
     const url = button.getAttribute('data-copy-link') || location.href;
     const label = button.querySelector<HTMLElement>('[data-copy-label]');
-    const original = label?.textContent ?? '复制链接';
+    const original = label?.textContent ?? 'リンクをコピー';
     try {
       if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(url);
       else throw new Error('Clipboard API unavailable');
-      if (label) label.textContent = '已复制';
+      if (label) label.textContent = 'コピーしました';
     } catch {
-      if (label) label.textContent = '复制失败';
+      if (label) label.textContent = 'コピーできませんでした';
     }
     window.setTimeout(() => { if (label) label.textContent = original; }, 1600);
   }));

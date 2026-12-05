@@ -6,13 +6,13 @@ import Icon from './Icon.astro';
 ---
 <header class="site-header container">
   <a class="brand" href={sitePath('/')} aria-label={`${site.name} home`}>{site.name}</a>
-  <nav aria-label="主导航">
+  <nav aria-label="メインメニュー">
     {navigation.map((item) => <a href={sitePath(item.href)}>{item.label}</a>)}
   </nav>
   <div class="header-actions">
-    {site.features.search && <a class="icon-action" href={sitePath('/search/')} aria-label="搜索"><Icon name="search" /></a>}
-    {site.features.favorites && <a class="icon-action" href={sitePath('/favorites/')} aria-label="收藏"><Icon name="bookmark" /></a>}
-    {site.features.theme && <button class="icon-action" data-theme-toggle aria-label="切换主题"><Icon name="theme" /></button>}
+    {site.features.search && <a class="icon-action" href={sitePath('/search/')} aria-label="検索"><Icon name="search" /></a>}
+    {site.features.favorites && <a class="icon-action" href={sitePath('/favorites/')} aria-label="お気に入り"><Icon name="bookmark" /></a>}
+    {site.features.theme && <button class="icon-action" data-theme-toggle aria-label="表示を切り替え"><Icon name="theme" /></button>}
   </div>
 </header>
 <style>

@@ -10,7 +10,7 @@ import Icon from './Icon.astro';
     {site.author.email && <a href={`mailto:${site.author.email}`}>Email <Icon name="arrowUpRight" size="sm" /></a>}
     {site.features.rss && <a href={sitePath('/rss.xml')}>RSS</a>}
   </div>
-  <small>© {new Date().getFullYear()} {site.author.name} · <a href={site.license.url}>{site.license.name}</a></small>
+  <small>© {new Date().getFullYear()} {site.author.name} · {site.license.url ? <a href={site.license.url}>{site.license.name}</a> : site.license.name}</small>
 </footer>
 <style>
   .site-footer { display:grid; grid-template-columns:2fr 1fr auto; gap:2rem; border-top:1px solid var(--line); margin-top:6rem; padding:2rem 0 3rem; color:var(--muted); font-size:.88rem; }

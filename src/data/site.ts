@@ -3,22 +3,22 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
 const siteUrl = `${siteOrigin}${basePath}`;
 
 export const site = {
-  name: 'A Quiet Publication',
-  title: 'A Quiet Publication · 静态个人出版物模板',
-  description: '写作、专栏、项目、研究与影像放在同一套静态档案里。这是 Fourfold 的示例站点。',
+  name: 'WORDSWORLD',
+  title: 'WordsWorld-世界とあなたに物語を',
+  description: '峰の小説サイト',
   url: siteUrl,
   author: {
-    name: 'Site Author',
-    bio: '示例作者。关心个人网站如何被长期维护：写作如何归档，项目如何留下状态，研究如何标出版本。',
-    email: '',
+    name: '峰',
+    bio: '牧師。小説も書く',
+    email: 'kyrie.eleison.net@gmail.com',
   },
-  locale: 'zh-cn',
-  locales: ['zh-cn', 'en'] as const,
+  locale: 'ja',
+  locales: ['ja', 'zh-cn', 'en'] as const,
   writingPageSize: 8,
   tagIndexThreshold: 1,
   license: {
-    name: 'CC BY-NC-SA 4.0',
-    url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+    name: '無断転載禁止',
+    url: '',
   },
   social: [
     { label: 'GitHub', href: 'https://github.com/Liyuk/astro-fourfold' },

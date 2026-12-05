@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
-const locale = z.enum(['zh-cn', 'en']).default('zh-cn');
+const locale = z.enum(['ja', 'zh-cn', 'en']).default('ja');
 const common = {
   title: z.string(),
   description: z.string(),
@@ -77,7 +77,7 @@ const links = defineCollection({
   schema: z.object({
     ...common,
     url: z.url(),
-    group: z.string().default('常读'),
+    group: z.string().default('よく読むサイト'),
   }),
 });
 
