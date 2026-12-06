@@ -35,8 +35,31 @@ const structuredData = {
 };
 ---
 <BaseLayout title={`${entry.data.seoTitle ?? entry.data.title} · WORDSWORLD`} description={entry.data.description} canonical={entry.data.canonical} type="article" structuredData={structuredData}>
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap" />
+  </Fragment>
   <article class="article narrow">
-    <header><p class="eyebrow">{isChapter ? <>{novel ? <a href={columnPath(novel)}>{entry.data.column}</a> : entry.data.column}{entry.data.columnOrder ? ` · 第${entry.data.columnOrder}話` : ''}</> : 'Short'}</p><h1>{entry.data.title}</h1><div class="meta"><time datetime={entry.data.publishedAt.toISOString()}>公開 {entry.data.publishedAt.toLocaleDateString('ja-JP')}</time>{entry.data.updatedAt && <> · 更新 {entry.data.updatedAt.toLocaleDateString('ja-JP')}</>}{entry.data.minutes && <> · {entry.data.minutes}分で読めます</>}</div><TagList tags={entry.data.tags}/></header>
+    <script is:inline>
+      (function () {
+        var key = 'wordsworld-font', names = ['mincho', 'gothic', 'ud'], v = null;
+        try { v = localStorage.getItem(key); } catch (e) {}
+        if (names.indexOf(v) < 0) v = 'mincho';
+        document.documentElement.dataset.font = v;
+        document.addEventListener('DOMContentLoaded', function () {
+          var buttons = document.querySelectorAll('[data-font-choice]');
+          function mark() { buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.fontChoice === document.documentElement.dataset.font)); }); }
+          buttons.forEach(function (b) { b.addEventListener('click', function () {
+            document.documentElement.dataset.font = b.dataset.fontChoice;
+            try { localStorage.setItem(key, b.dataset.fontChoice); } catch (e) {}
+            mark();
+          }); });
+          mark();
+        });
+      })();
+    </script>
+    <header><div class="font-picker" role="group" aria-label="書体の切り替え"><button type="button" data-font-choice="mincho">明朝体</button><button type="button" data-font-choice="gothic">ゴシック体</button><button type="button" data-font-choice="ud">UD体</button></div><p class="eyebrow">{isChapter ? <>{novel ? <a href={columnPath(novel)}>{entry.data.column}</a> : entry.data.column}{entry.data.columnOrder ? ` · 第${entry.data.columnOrder}話` : ''}</> : 'Short'}</p><h1>{entry.data.title}</h1><div class="meta"><time datetime={entry.data.publishedAt.toISOString()}>公開 {entry.data.publishedAt.toLocaleDateString('ja-JP')}</time>{entry.data.updatedAt && <> · 更新 {entry.data.updatedAt.toLocaleDateString('ja-JP')}</>}{entry.data.minutes && <> · {entry.data.minutes}分で読めます</>}</div><TagList tags={entry.data.tags}/></header>
     <TableOfContents headings={headings.filter((h)=>h.depth<=3)}/>
     <div class="prose"><Content /></div>
     {!isChapter && <div class="actions"><FavoriteButton id={Astro.url.pathname}/></div>}
@@ -50,4 +73,4 @@ const structuredData = {
   <nav class="post-nav narrow" aria-label="前後の作品"><div>{previous && <><span>{isChapter ? '前の話' : '前の作品'}</span><a href={writingPath(previous)}>{previous.data.title}</a></>}</div><div>{next && <><span>{isChapter ? '次の話' : '次の作品'}</span><a href={writingPath(next)}>{next.data.title}</a></>}</div></nav>
   </>}
 </BaseLayout>
-<style>.article{padding:5rem 0}.article h1{font-size:2.16rem;line-height:1.35;letter-spacing:.02em;margin:.6rem 0 1.2rem}.dek{font-size:1.25rem;color:var(--muted)}.actions{display:flex;gap:.6rem;margin-top:3rem}.post-nav{display:grid;grid-template-columns:1fr 1fr;gap:2rem;border-top:1px solid var(--line);padding-top:2rem;margin-top:4rem}.post-nav div:last-child{text-align:right}.post-nav span{display:block;color:var(--muted);font-size:.8rem}.post-nav a{font-weight:700}@media(max-width:40rem){.post-nav{grid-template-columns:1fr}.post-nav div:last-child{text-align:left}}</style>
+<style>.font-picker{display:flex;gap:.4rem;margin:0 0 1.4rem}.font-picker button{font:inherit;font-size:.85rem;padding:.25rem .8rem;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);cursor:pointer}.font-picker button:hover{color:var(--ink)}.font-picker button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink);background:var(--soft)}.article{padding:5rem 0}.article h1{font-size:2.16rem;line-height:1.35;letter-spacing:.02em;margin:.6rem 0 1.2rem}.dek{font-size:1.25rem;color:var(--muted)}.actions{display:flex;gap:.6rem;margin-top:3rem}.post-nav{display:grid;grid-template-columns:1fr 1fr;gap:2rem;border-top:1px solid var(--line);padding-top:2rem;margin-top:4rem}.post-nav div:last-child{text-align:right}.post-nav span{display:block;color:var(--muted);font-size:.8rem}.post-nav a{font-weight:700}@media(max-width:40rem){.post-nav{grid-template-columns:1fr}.post-nav div:last-child{text-align:left}}</style>

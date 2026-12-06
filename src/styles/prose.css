@@ -9,3 +9,9 @@
 .prose :not(pre) > code { padding: .1em .3em; background: var(--soft); }
 .prose p { white-space: pre-line; }
 .prose p { text-align: justify; text-justify: inter-character; line-break: strict; }
+
+.prose { line-height: 2; }
+:root { --font-mincho: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', YuMincho, serif; --font-gothic: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, sans-serif; --font-ud: 'BIZ UDPGothic', 'BIZ UDGothic', 'UD Digital Kyokasho N-R', 'Meiryo UI', sans-serif; }
+.article h1, .article .prose { font-family: var(--read-font, var(--font-mincho)); }
+html[data-font="gothic"] { --read-font: var(--font-gothic); }
+html[data-font="ud"] { --read-font: var(--font-ud); }

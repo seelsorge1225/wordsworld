@@ -9,6 +9,7 @@ const { title, description, image, canonical, type, structuredData } = Astro.pro
 <html lang="ja">
   <head>
     <SEO title={title} description={description} image={image} canonical={canonical} type={type} structuredData={structuredData} />
+    <slot name="head" />
     <script is:inline>try { document.documentElement.dataset.theme = localStorage.getItem('fourfold-theme') || 'system'; } catch { document.documentElement.dataset.theme = 'system'; }</script>
   </head>
   <body>
