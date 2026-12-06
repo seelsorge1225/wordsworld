@@ -13,11 +13,10 @@ const columns = (await getPublishedCollection('columns')).sort((a, b) => a.data.
 ---
 <BaseLayout>
   <section class="hero container">
-    <p class="eyebrow">Stories</p>
     <h1>WORDS<br />WORLD</h1>
   </section>
   <section class="container">
-    <p class="eyebrow sub">新着</p><div class="list">{recent.map((entry) => <PostCard entry={entry} />)}</div>
+    <p class="eyebrow sub">新着</p><div class="list">{recent.map((entry) => <PostCard entry={entry} hideDescription />)}</div>
   </section>
   <section class="container">
     <div class="section-heading"><h2><span>01 /</span> Novel</h2><a href={sitePath('/columns/')}>小説の一覧 <Icon name="arrowRight" size="sm" /></a></div>
@@ -25,13 +24,13 @@ const columns = (await getPublishedCollection('columns')).sort((a, b) => a.data.
   </section>
   <section class="container">
     <div class="section-heading"><h2><span>02 /</span> Short</h2><a href={sitePath('/writing/')}>全 {writing.length} 作品 <Icon name="arrowRight" size="sm" /></a></div>
-    {featured.length > 0 && <><p class="eyebrow sub">おすすめ</p><div class="list">{featured.map((entry) => <PostCard entry={entry} />)}</div></>}
-    <div class="list">{shorts.map((entry) => <PostCard entry={entry} />)}</div>
+    {featured.length > 0 && <><p class="eyebrow sub">おすすめ</p><div class="list">{featured.map((entry) => <PostCard entry={entry} hideDescription />)}</div></>}
+    <div class="list">{shorts.map((entry) => <PostCard entry={entry} hideDescription />)}</div>
   </section>
 </BaseLayout>
 <style>
-  .hero { padding:clamp(4rem,10vw,9rem) 0 5rem; }
-  .hero h1 { font-size:clamp(4rem,15vw,10rem); line-height:.85; margin:.5rem 0 1.5rem; letter-spacing:-.08em; }
+  .hero { padding:1.5rem 0 0; }
+  .hero h1 { font-size:clamp(4rem,15vw,10rem); line-height:.85; margin:0; letter-spacing:-.08em; }
   .lede { font-size:clamp(1.4rem,3vw,2.2rem); max-width:45rem; line-height:1.25; }
   .author { color:var(--muted); max-width:40rem; }
   .section-heading span { color:var(--accent); font-size:.8rem; font-family:ui-monospace,monospace; }
@@ -45,5 +44,5 @@ const columns = (await getPublishedCollection('columns')).sort((a, b) => a.data.
   .split p:last-child { color:var(--muted); }
   .start { margin-top:5rem; padding:3rem 0; border-block:1px solid var(--line); }
   .start h2 { font-size:clamp(2rem,5vw,4rem); margin:.4rem 0; letter-spacing:-.05em; }
-  @media(max-width:48rem){.split{grid-template-columns:1fr;gap:0}.hero{padding-top:4rem}}
+  @media(max-width:48rem){.split{grid-template-columns:1fr;gap:0}.hero{padding-top:1.5rem}}
 </style>
