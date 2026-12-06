@@ -4,7 +4,6 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import TagList from '../../../../components/blog/TagList.astro';
 import TableOfContents from '../../../../components/blog/TableOfContents.astro';
 import FavoriteButton from '../../../../components/islands/FavoriteButton.astro';
-import CopyLink from '../../../../components/islands/CopyLink.astro';
 import PostCard from '../../../../components/blog/PostCard.astro';
 import { getPublishedWriting, getPublishedCollection, writingPath, columnPath } from '../../../../lib/content';
 import { site } from '../../../../data/site';
@@ -40,11 +39,11 @@ const structuredData = {
     <header><p class="eyebrow">{isChapter ? <>{novel ? <a href={columnPath(novel)}>{entry.data.column}</a> : entry.data.column}{entry.data.columnOrder ? ` · 第${entry.data.columnOrder}話` : ''}</> : 'Short'}</p><h1>{entry.data.title}</h1><div class="meta"><time datetime={entry.data.publishedAt.toISOString()}>公開 {entry.data.publishedAt.toLocaleDateString('ja-JP')}</time>{entry.data.updatedAt && <> · 更新 {entry.data.updatedAt.toLocaleDateString('ja-JP')}</>}{entry.data.minutes && <> · {entry.data.minutes}分で読めます</>}</div><TagList tags={entry.data.tags}/></header>
     <TableOfContents headings={headings.filter((h)=>h.depth<=3)}/>
     <div class="prose"><Content /></div>
-    {!isChapter && <div class="actions"><FavoriteButton id={Astro.url.pathname}/><CopyLink url={new URL(Astro.url.pathname, Astro.site).toString()}/></div>}
+    {!isChapter && <div class="actions"><FavoriteButton id={Astro.url.pathname}/></div>}
   </article>
   {isChapter && <>
   <nav class="post-nav narrow" aria-label="前後の作品"><div>{previous && <><span>{isChapter ? '前の話' : '前の作品'}</span><a href={writingPath(previous)}>{previous.data.title}</a></>}</div><div>{next && <><span>{isChapter ? '次の話' : '次の作品'}</span><a href={writingPath(next)}>{next.data.title}</a></>}</div></nav>
-  <div class="narrow"><div class="actions"><FavoriteButton id={Astro.url.pathname}/><CopyLink url={new URL(Astro.url.pathname, Astro.site).toString()}/></div></div>
+  <div class="narrow"><div class="actions"><FavoriteButton id={Astro.url.pathname}/></div></div>
   </>}
   {related.length>0 && <section class="narrow"><div class="section-heading"><h2>関連する作品</h2></div><div class="list">{related.map((item)=><PostCard entry={item}/>)}</div></section>}
   {!isChapter && <>

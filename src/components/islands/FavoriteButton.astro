@@ -2,22 +2,28 @@
 import Icon from '../chrome/Icon.astro';
 const { id } = Astro.props;
 ---
-<button class="favorite" data-favorite={id} aria-pressed="false"><Icon name="heart" /><span data-favorite-label>お気に入り</span></button>
+<button class="favorite" data-favorite={id} aria-pressed="false"><Icon name="heart" /><span data-favorite-label>ブックマーク</span></button>
 <script>
   const key = 'fourfold-favorites';
+  const titleKey = 'fourfold-favorite-titles';
+  const readTitles = () => { try { const v = JSON.parse(localStorage.getItem(titleKey) || '{}'); return v && typeof v === 'object' ? v : {}; } catch { return {}; } };
   const read = () => { try { const v = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
   document.querySelectorAll<HTMLButtonElement>('[data-favorite]').forEach((button) => {
-    const id = button.getAttribute('data-favorite');
+    const id = button.getAttribute('data-favorite') ?? '';
     const label = button.querySelector<HTMLElement>('[data-favorite-label]');
-    const update = () => { const active = read().includes(id); button.setAttribute('aria-pressed', String(active)); if (label) label.textContent = active ? 'お気に入り済み' : 'お気に入り'; };
+    const update = () => { const active = read().includes(id); button.setAttribute('aria-pressed', String(active)); if (label) label.textContent = active ? 'ブックマーク済み' : 'ブックマーク'; };
     button.addEventListener('click', () => {
       try {
         const list = read();
         const next = list.includes(id) ? list.filter((item) => item !== id) : [...list, id];
         localStorage.setItem(key, JSON.stringify(next));
+        const titles = readTitles();
+        const title = document.querySelector('h1')?.textContent?.trim();
+        if (next.includes(id) && title) titles[id] = title; else delete titles[id];
+        localStorage.setItem(titleKey, JSON.stringify(titles));
         update();
       } catch {
-        if (label) label.textContent = 'お気に入りは使えません';
+        if (label) label.textContent = 'ブックマークは使えません';
       }
     });
     update();

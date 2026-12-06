@@ -1,25 +1,30 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="お気に入り · WORDSWORLD"><section class="favorites narrow"><p class="eyebrow">Favorites</p><h1>また読みたい作品</h1><p class="muted">お気に入りはお使いのブラウザの中だけに保存されます。登録は不要で、どこにも送信されません。</p><div id="favorites-list"></div><button id="clear" hidden>すべて消去</button></section></BaseLayout>
+<BaseLayout title="ブックマーク · WORDSWORLD"><section class="favorites narrow"><p class="eyebrow">Bookmark</p><h1>ブックマークに登録した話</h1><p class="muted">ブックマークはお使いのブラウザの中だけに保存されます。登録は不要で、どこにも送信されません。</p><div id="favorites-list"></div><button id="clear" hidden>すべて消去</button></section></BaseLayout>
 <script>
   const root=document.querySelector<HTMLElement>('#favorites-list');
   const clear=document.querySelector<HTMLButtonElement>('#clear');
   const key='fourfold-favorites';
+  const titleKey='fourfold-favorite-titles';
+  const loadTitles=():Record<string,string>=>{ try { const v=JSON.parse(localStorage.getItem(titleKey)||'{}'); return v&&typeof v==='object'?v:{}; } catch { return {}; } };
   const render=()=>{
     let ids: string[]=[];
+    const titles=loadTitles();
     try { const value=JSON.parse(localStorage.getItem(key)||'[]'); if(Array.isArray(value)) ids=value.filter((id): id is string => typeof id === 'string' && id.startsWith('/')); } catch {}
     if(root) {
       root.replaceChildren();
       if(ids.length) {
-        ids.forEach((id)=>{ const paragraph=document.createElement('p'); paragraph.className='saved'; const link=document.createElement('a'); link.href=id; link.textContent=id; paragraph.append(link); root.append(paragraph); });
+        ids.forEach((id)=>{ const paragraph=document.createElement('p'); paragraph.className='saved'; const link=document.createElement('a'); link.href=id; const known=titles[id]; link.textContent=known||id; paragraph.append(link); root.append(paragraph);
+          if(!known) fetch(id).then((r)=>r.ok?r.text():Promise.reject()).then((html)=>{ const doc=new DOMParser().parseFromString(html,'text/html'); const title=doc.querySelector('h1')?.textContent?.trim(); if(title) { link.textContent=title; try { const saved=loadTitles(); saved[id]=title; localStorage.setItem(titleKey,JSON.stringify(saved)); } catch {} } }).catch(()=>{});
+        });
       } else {
-        const empty=document.createElement('p'); empty.className='empty'; empty.textContent='まだお気に入りはありません。作品のページで「お気に入り」を押すと、ここに並びます。'; root.append(empty);
+        const empty=document.createElement('p'); empty.className='empty'; empty.textContent='まだブックマークはありません。作品のページで「ブックマーク」を押すと、ここに並びます。'; root.append(empty);
       }
     }
     clear?.toggleAttribute('hidden',!ids.length);
   };
-  clear?.addEventListener('click',()=>{try { localStorage.removeItem(key); } catch {} render()});
+  clear?.addEventListener('click',()=>{try { localStorage.removeItem(key); localStorage.removeItem(titleKey); } catch {} render()});
   render();
 </script>
-<style>.favorites{padding:5rem 0}.favorites h1{font-size:clamp(3rem,8vw,6rem);line-height:.95;letter-spacing:-.07em;margin:.5rem 0}.empty{border-block:1px solid var(--line);padding:2rem 0;color:var(--muted)}.saved{border-bottom:1px solid var(--line);padding:1rem 0}.saved a{color:var(--accent)}button{border:1px solid var(--line);background:none;padding:.5rem .8rem;cursor:pointer}</style>
+<style>.favorites{padding:5rem 0}.favorites h1{font-size:2.16rem;line-height:1.35;letter-spacing:.02em;margin:.5rem 0}.empty{border-block:1px solid var(--line);padding:2rem 0;color:var(--muted)}.saved{border-bottom:1px solid var(--line);padding:1rem 0}.saved a{color:var(--accent)}button{border:1px solid var(--line);background:none;padding:.5rem .8rem;cursor:pointer}</style>

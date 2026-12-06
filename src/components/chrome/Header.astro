@@ -11,7 +11,7 @@ import Icon from './Icon.astro';
   </nav>
   <div class="header-actions">
     {site.features.search && <a class="icon-action" href={sitePath('/search/')} aria-label="検索"><Icon name="search" /></a>}
-    {site.features.favorites && <a class="icon-action" href={sitePath('/favorites/')} aria-label="お気に入り"><Icon name="bookmark" /></a>}
+    {site.features.favorites && <a class="icon-action" href={sitePath('/favorites/')} aria-label="ブックマーク"><Icon name="bookmark" /></a>}
     {site.features.theme && <button class="icon-action" data-theme-toggle aria-label="表示を切り替え"><Icon name="theme" /></button>}
   </div>
 </header>
