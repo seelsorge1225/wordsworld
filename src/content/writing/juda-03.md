@@ -1,5 +1,5 @@
 ---
-title: ユダの福音：02話
+title: ユダの福音：03話
 description: 過越祭が近づくにつれて、町中はにわかに活気づく。
 locale: ja
 publishedAt: 2026-12-06

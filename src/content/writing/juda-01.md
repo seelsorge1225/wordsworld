@@ -1,5 +1,5 @@
 ---
-title: ユダの福音：プロローグ
+title: ユダの福音：01話
 description: ──こんなはずじゃなかった。
 locale: ja
 publishedAt: 2026-12-06
