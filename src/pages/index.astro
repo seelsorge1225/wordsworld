@@ -14,7 +14,7 @@ const columns = (await getPublishedCollection('columns')).sort((a, b) => a.data.
 <BaseLayout>
 <div class="home">
   <section class="hero container">
-    <h1>WORDS<br />WORLD</h1>
+    <h1>WORDS,<br />WORLD</h1>
   </section>
   <section class="container">
     <p class="eyebrow sub">新着</p><div class="list">{recent.map((entry) => <PostCard entry={entry} hideDescription />)}</div>
