@@ -5,7 +5,7 @@ import { sitePath } from '../../lib/urls';
 import Icon from './Icon.astro';
 ---
 <header class="site-header container">
-  <a class="brand" href={sitePath('/')} aria-label={`${site.name} home`}>{site.name}</a>
+  <a class="brand" href={sitePath('/')} aria-label={`${site.name} home`}><img src={sitePath('/favicon.png')} alt={site.name} width="44" height="44" /></a>
   <nav aria-label="メインメニュー">
     {navigation.map((item) => <a href={sitePath(item.href)}>{item.label}</a>)}
   </nav>
@@ -17,6 +17,7 @@ import Icon from './Icon.astro';
 </header>
 <style>
   .site-header { display:flex; align-items:center; gap:2rem; min-height:5rem; border-bottom:1px solid var(--line); }
+  .brand img { display:block; width:44px; height:44px; -webkit-mask-image:radial-gradient(circle closest-side, #000 88%, transparent 100%); mask-image:radial-gradient(circle closest-side, #000 88%, transparent 100%); }
   .brand { font-weight:800; text-decoration:none; letter-spacing:-.04em; font-size:1.2rem; }
   nav { display:flex; flex-wrap:wrap; gap:1rem; flex:1; }
   nav a { color:var(--muted); text-decoration:none; font-size:.9rem; }
