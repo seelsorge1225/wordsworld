@@ -1,6 +1,6 @@
 ---
 title: 向日葵の咲く方へ
-description: 
+description: それはある夏の日の、まだ陽の高い午後の事だった。
 locale: ja
 publishedAt: 2026-12-06
 tags:

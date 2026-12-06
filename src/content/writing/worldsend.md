@@ -1,4 +1,12 @@
-# World’s end (before few minutes.)
+---
+title: World’s end (before few minutes.)
+description: それは嘘のような本当の話。  
+locale: ja
+publishedAt: 2026-12-06
+tags:
+  - 掌編
+draft: false
+---
 
 それは嘘のような本当の話。  
 例えばね、と彼女は前置きして話を始める。  

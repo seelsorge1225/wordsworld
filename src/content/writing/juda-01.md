@@ -1,6 +1,6 @@
 ---
 title: ユダの福音：プロローグ
-description: ユダの福音　プロローグ
+description: ──こんなはずじゃなかった。
 locale: ja
 publishedAt: 2026-12-06
 tags: 

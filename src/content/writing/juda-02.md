@@ -1,6 +1,6 @@
 ---
 title: ユダの福音：01話
-description: ユダの福音　01話
+description: ラビたちの話はつまらない。
 locale: ja
 publishedAt: 2026-12-06
 tags: 

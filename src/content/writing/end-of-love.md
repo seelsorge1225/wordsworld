@@ -1,6 +1,6 @@
 ---
 title: 青い恋の終わり
-description: かつての恋に終わりを告げる僕の話
+description: 結婚式の前の日に、ぽっかりと時間が空いた。
 locale: ja
 publishedAt: 2026-12-06
 tags:
