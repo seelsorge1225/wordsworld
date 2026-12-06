@@ -12,6 +12,7 @@ const shorts = writing.slice(0, 5);
 const columns = (await getPublishedCollection('columns')).sort((a, b) => a.data.order - b.data.order);
 ---
 <BaseLayout>
+<div class="home">
   <section class="hero container">
     <h1>WORDS<br />WORLD</h1>
   </section>
@@ -20,13 +21,14 @@ const columns = (await getPublishedCollection('columns')).sort((a, b) => a.data.
   </section>
   <section class="container">
     <div class="section-heading"><h2><span>01 /</span> Novel</h2><a href={sitePath('/columns/')}>小説の一覧 <Icon name="arrowRight" size="sm" /></a></div>
-    <div class="novels">{columns.map((column) => <article class="column"><h3><a href={columnPath(column)}>{column.data.title}</a></h3><p>{column.data.description}</p></article>)}</div>
+    <div class="novels">{columns.map((column) => <article class="column"><h3><a href={columnPath(column)}>{column.data.title}</a></h3></article>)}</div>
   </section>
   <section class="container">
     <div class="section-heading"><h2><span>02 /</span> Short</h2><a href={sitePath('/writing/')}>全 {writing.length} 作品 <Icon name="arrowRight" size="sm" /></a></div>
     {featured.length > 0 && <><p class="eyebrow sub">おすすめ</p><div class="list">{featured.map((entry) => <PostCard entry={entry} hideDescription />)}</div></>}
     <div class="list">{shorts.map((entry) => <PostCard entry={entry} hideDescription />)}</div>
   </section>
+</div>
 </BaseLayout>
 <style>
   .hero { padding:1.5rem 0 0; }
@@ -34,9 +36,13 @@ const columns = (await getPublishedCollection('columns')).sort((a, b) => a.data.
   .lede { font-size:clamp(1.4rem,3vw,2.2rem); max-width:45rem; line-height:1.25; }
   .author { color:var(--muted); max-width:40rem; }
   .section-heading span { color:var(--accent); font-size:.8rem; font-family:ui-monospace,monospace; }
-  .sub { margin-top:2rem; }
-  .column { padding:1.3rem 0; }
-  .column h3 { margin:.2rem 0; font-size:1.3rem; }
+  .sub { margin-top:1rem; margin-bottom:.4rem; }
+  .home :global(.section-heading) { margin-top:1.8rem; padding-top:.5rem; }
+  .home :global(.post-row) { padding:.6rem 0; }
+  .home :global(.post-row .tags) { margin-top:.25rem; }
+  .home :global(.post-row .meta) { line-height:1.5; }
+  .column { padding:.5rem 0; }
+  .column h3 { margin:0; font-size:1.3rem; }
   .column p { color:var(--muted); margin:.2rem 0 0; }
   .split { display:grid; grid-template-columns:1fr 1fr; gap:4rem; }
   .split article { border-bottom:1px solid var(--line); padding:1.3rem 0; }
