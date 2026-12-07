@@ -4,10 +4,10 @@ import { sitePath } from '../../lib/urls';
 import Icon from './Icon.astro';
 ---
 <footer class="site-footer container">
-  <div><strong>{site.name}</strong><p>{site.tagline}</p></div>
+  <div><strong>{site.name}</strong><p>{site.author.bio}</p></div>
   <div class="footer-links">
     {site.social.map((item) => <a href={item.href} rel="me">{item.label} <Icon name="arrowUpRight" size="sm" /></a>)}
-    {site.ofuse && <a href={site.ofuse} rel="noopener">♡letter/ofuse <Icon name="arrowUpRight" size="sm" /></a>}
+    {site.author.email && <a href={`mailto:${site.author.email}`}>Email <Icon name="arrowUpRight" size="sm" /></a>}
     {site.features.rss && <a href={sitePath('/rss.xml')}>RSS</a>}
   </div>
   <small>© {new Date().getFullYear()} {site.author.name} · {site.license.url ? <a href={site.license.url}>{site.license.name}</a> : site.license.name}</small>
