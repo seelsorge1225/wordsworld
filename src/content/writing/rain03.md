@@ -1,6 +1,6 @@
 ---
 title: 3話 June Minority Graduation
-description: 現実は結局多数が決めた常識に則って動いているし、それから弾かれてしまったら何も出来なくなってしまうの。だからわたしはあの子のために、幸せにならなければいけないのよ。
+description: だからわたしはあの子のために、幸せにならなければいけないのよ。
 locale: ja
 publishedAt: 2026-12-06
 tags:
