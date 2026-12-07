@@ -3,9 +3,9 @@ title: ユダの福音：03話
 description: 過越祭が近づくにつれて、町中はにわかに活気づく。
 locale: ja
 publishedAt: 2026-12-06
-tags: 
-- 小説
-- ユダの福音
+tags:
+  - 小説
+  - ユダの福音
 column: ユダの福音
 columnOrder: 3
 draft: false

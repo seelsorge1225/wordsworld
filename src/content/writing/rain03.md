@@ -1,11 +1,11 @@
 ---
-title: 雨と珈琲：3話 June Minority Graduation
-description: 雨と珈琲：3話
+title: 3話 June Minority Graduation
+description: 現実は結局多数が決めた常識に則って動いているし、それから弾かれてしまったら何も出来なくなってしまうの。だからわたしはあの子のために、幸せにならなければいけないのよ。
 locale: ja
 publishedAt: 2026-12-06
-tags: 
-- 小説
-- 雨と珈琲
+tags:
+  - 小説
+  - 雨と珈琲
 column: 雨と珈琲
 columnOrder: 3
 draft: false

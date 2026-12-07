@@ -1,11 +1,11 @@
 ---
-title: 雨と珈琲：2話 悲恋についての懺悔と真実
-description: 雨と珈琲：2話
+title: 2話 悲恋についての懺悔と真実
+description: 奇遇だね、とぼくは彼女に向かって笑いかける。
 locale: ja
 publishedAt: 2026-12-06
-tags: 
-- 小説
-- 雨と珈琲
+tags:
+  - 小説
+  - 雨と珈琲
 column: 雨と珈琲
 columnOrder: 2
 draft: false

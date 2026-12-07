@@ -1,11 +1,11 @@
 ---
-title: 雨と珈琲：4話 あなたの言葉は誰のために
-description: 雨と珈琲：4話
+title: 4話 あなたの言葉は誰のために
+description: あなたは語ることを職業としてるんでしょう、と彼女は言った。
 locale: ja
 publishedAt: 2026-12-06
-tags: 
-- 小説
-- 雨と珈琲
+tags:
+  - 小説
+  - 雨と珈琲
 column: 雨と珈琲
 columnOrder: 4
 draft: false

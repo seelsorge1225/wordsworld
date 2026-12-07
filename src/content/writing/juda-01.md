@@ -3,9 +3,9 @@ title: ユダの福音：01話
 description: ──こんなはずじゃなかった。
 locale: ja
 publishedAt: 2026-12-06
-tags: 
-- 小説
-- ユダの福音
+tags:
+  - 小説
+  - ユダの福音
 column: ユダの福音
 columnOrder: 1
 draft: false
