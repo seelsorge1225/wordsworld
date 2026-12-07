@@ -1,6 +1,6 @@
 ---
 title: ユダの福音：08話
-description: 「はァ？！」
+description: 「はァ？！」これまでのシモンの話をまるで聞いていなかったかのようなイエスの提案に、あまりにも失礼な反応をしてしまった。
 locale: ja
 publishedAt: 2026-12-07
 tags:
