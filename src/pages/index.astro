@@ -10,11 +10,20 @@ const featured = writing.filter((entry) => entry.data.featured).slice(0, 4);
 const recent = (await getPublishedWriting()).slice(0, 5);
 const shorts = writing.slice(0, 5);
 const columns = (await getPublishedCollection('columns')).sort((a, b) => a.data.order - b.data.order);
+// タイトルを一字ずつに分ける（タイプライター表示用）
+let count = 0;
+const titleLines = ['WORDS,', 'WORLD'].map((line) => [...line].map((char) => ({ char, i: count++ })));
+const lastIndex = count - 1;
+const pauseIndex = titleLines[0].length - 1; // 「WORDS,」の最後の字
 ---
 <BaseLayout>
 <div class="home">
   <section class="hero container">
-    <h1>WORDS,<br />WORLD</h1>
+    <h1 aria-label="WORDS, WORLD">
+      {titleLines.map((line, n) => (
+        <span class="line" aria-hidden="true" style={`--n:${n}`}>{line.map(({ char, i }) => <span class:list={['char', { pause: i === pauseIndex, last: i === lastIndex }]} style={`--i:${i}`}>{char}</span>)}</span>
+      ))}
+    </h1>
   </section>
   <section class="container">
     <p class="eyebrow sub">新着</p><div class="list">{recent.map((entry) => <PostCard entry={entry} hideDescription />)}</div>
@@ -33,6 +42,22 @@ const columns = (await getPublishedCollection('columns')).sort((a, b) => a.data.
 <style>
   .hero { padding:1.5rem 0 0; }
   .hero h1 { font-size:clamp(4rem,15vw,10rem); line-height:.85; margin:0; letter-spacing:-.08em; }
+  /* タイプライター表示：--start は打ち始めるまでの時間、--speed は一字ごとの間隔、--pause は「WORDS,」の後の間 */
+  .hero h1 { --start:.4s; --speed:.08s; --pause:.9s; }
+  .line { display:block; }
+  .char { --delay:calc(var(--start) + var(--i) * var(--speed) + var(--n) * var(--pause)); position:relative; visibility:hidden; animation:type-show 0s linear forwards; animation-delay:var(--delay); }
+  .char::after { content:''; position:absolute; left:100%; top:.15em; bottom:.15em; width:.06em; background:var(--accent); opacity:0; animation:type-cursor var(--speed) step-end; animation-delay:var(--delay); }
+  /* 間を置いている間も、カーソルは「,」の後ろに残す */
+  .char.pause::after { animation-duration:calc(var(--speed) + var(--pause)); }
+  .char.last::after { animation:type-blink .8s step-end 3; animation-delay:var(--delay); }
+  @keyframes type-show { to { visibility:visible; } }
+  @keyframes type-cursor { from, to { opacity:1; } }
+  @keyframes type-blink { 0%, 100% { opacity:1; } 50% { opacity:0; } }
+  /* 端末で「動きを減らす」設定の人には、最初から全部表示する */
+  @media (prefers-reduced-motion: reduce) {
+    .char { visibility:visible; animation:none; }
+    .char::after, .char.pause::after, .char.last::after { animation:none; }
+  }
   .lede { font-size:clamp(1.4rem,3vw,2.2rem); max-width:45rem; line-height:1.25; }
   .author { color:var(--muted); max-width:40rem; }
   .section-heading span { color:var(--accent); font-size:.8rem; font-family:ui-monospace,monospace; }

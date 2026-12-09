@@ -3,7 +3,7 @@
   --ink: #191918;
   --muted: #77766f;
   --line: #d8d6cc;
-  --accent: #b0472e;
+  --accent: #2a5d9f;
   --soft: #e9e7de;
   --icon-size-sm: 1rem;
   --icon-size-md: 1.2rem;
@@ -14,7 +14,7 @@
   --ink: #eeeae0;
   --muted: #aaa79b;
   --line: #3d3c36;
-  --accent: #ee8969;
+  --accent: #7fb0ee;
   --soft: #2a2a26;
 }
 @media (prefers-color-scheme: dark) {
@@ -23,7 +23,7 @@
     --ink: #eeeae0;
     --muted: #aaa79b;
     --line: #3d3c36;
-    --accent: #ee8969;
+    --accent: #7fb0ee;
     --soft: #2a2a26;
     --icon-size-sm: 1rem;
     --icon-size-md: 1.2rem;
